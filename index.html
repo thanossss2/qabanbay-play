@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="kk">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -36,9 +36,10 @@
     h1 { margin: 0; font: 48px/1.2 "PublicPixel", monospace; color: var(--gold); letter-spacing: 0;
       text-shadow: 3px 0 var(--ink), -3px 0 var(--ink), 0 3px var(--ink), 0 -3px var(--ink), 3px 3px var(--ink), -3px -3px var(--ink), 3px -3px var(--ink), -3px 3px var(--ink), 0 9px #5a3a14; }
     /* The font's Қ tail is one pixel; draw it longer, like the in-game title. */
-    h1 .q { position: relative; display: inline-block; }
-    h1 .q::after { content: ""; position: absolute; left: .75em; top: var(--tail-top, .9em); width: .125em; height: .25em; background: var(--gold);
-      box-shadow: 0 0 0 3px var(--ink); }
+    .q { position: relative; }
+    .q::after { content: ""; position: absolute; left: .75em; top: .875em; width: .125em; height: .25em; background: currentColor; }
+    h1 .q { display: inline-block; }
+    h1 .q::after { top: .9em; box-shadow: 0 0 0 3px var(--ink); }
     .subtitle { margin: 16px 0 32px; font-size: 16px; color: var(--wool); text-shadow: 0 2px var(--ink); }
     .subtitle::before, .subtitle::after { content: "◆"; color: var(--gold); margin: 0 12px; font-size: 8px; vertical-align: middle; }
     .strip { display: grid; grid-template-columns: repeat(30, 1fr); gap: 4px; padding: 4px; background: var(--ink); }
@@ -58,24 +59,24 @@
   </style>
 </head>
 <body>
-  <canvas id="canvas" aria-label="Қабанбай ойыны">Этот браузер не поддерживает игровой экран.</canvas>
+  <canvas id="canvas" aria-label="Қабанбай ойыны">Бұл браузер ойын экранын қолдамайды.</canvas>
   <main id="loading">
     <div class="sun" aria-hidden="true"></div>
     <div class="ridge" aria-hidden="true"></div>
     <div class="ground" aria-hidden="true"></div>
-    <section class="card" aria-label="Загрузка игры">
+    <section class="card" aria-label="Ойын жүктелуде">
       <span class="stud l" aria-hidden="true"></span><span class="stud r" aria-hidden="true"></span>
       <svg class="horn" viewBox="-1 -1 15 11" shape-rendering="crispEdges" aria-hidden="true"><g fill="#1a1210"><rect x="0" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="1" y="-1" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="1" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="2" y="-1" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="3" y="-1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="9" y="-1" width="1" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="9" y="0" width="1" height="1"/><rect x="11" y="0" width="1" height="1"/><rect x="10" y="-1" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="12" y="0" width="1" height="1"/><rect x="11" y="-1" width="1" height="1"/><rect x="11" y="1" width="1" height="1"/><rect x="-1" y="1" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="0" y="0" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="11" y="1" width="1" height="1"/><rect x="13" y="1" width="1" height="1"/><rect x="12" y="0" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="-1" y="2" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="11" y="2" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="11" y="2" width="1" height="1"/><rect x="13" y="2" width="1" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="-1" y="3" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="11" y="3" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="11" y="3" width="1" height="1"/><rect x="11" y="5" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="11" y="5" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="8" y="9" width="1" height="1"/></g><g fill="#f2c25b"><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="9" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="11" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="11" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/></g></svg>
       <h1><span class="q">Қ</span>АБАНБАЙ</h1>
       <p class="subtitle">БАТЫРЛАР ЖОЛЫ</p>
-      <div class="strip" id="strip" role="progressbar" aria-label="Загрузка игры" aria-valuemin="0" aria-valuemax="100"></div>
-      <p id="progress-text">Готовим путь…</p>
-      <p id="tip" class="tip"><b>Совет:</b> у края трещины нажми прыжок и держи направление.</p>
+      <div class="strip" id="strip" role="progressbar" aria-label="Ойын жүктелуде" aria-valuemin="0" aria-valuemax="100"></div>
+      <p id="progress-text">Жолға дайындалуда…</p>
+      <p id="tip" class="tip"></p>
       <div id="failure" hidden>
         <p id="reason"></p>
-        <button id="retry" type="button">Ещё раз</button>
+        <button id="retry" type="button">Қайталау</button>
       </div>
-      <noscript>Для игры нужен JavaScript.</noscript>
+      <noscript>Ойын үшін JavaScript қажет.</noscript>
     </section>
   </main>
   <script src="index.js"></script>
@@ -95,15 +96,19 @@
       strip.setAttribute("aria-valuenow", Math.round(part * 100));
     }
     const tips = [
-      "у края трещины нажми прыжок и держи направление.",
-      "во время бега синие молнии расходуются. На шаге они возвращаются.",
-      "асыки можно найти на тропе и на каменных уступах.",
-      "одиннадцать обычных попаданий заряжают суперудар."
+      "жарықтың жиегінде секір де, бағытты ұстап тұр.",
+      "жүгіргенде көк найзағайлар жұмсалады. Қадаммен жүргенде олар қайта толады.",
+      "асықтарды соқпақ бойынан және тас кертпештерден табуға болады.",
+      "он бір қарапайым соққы батыр соққысына қуат жинайды."
     ];
+    // The font's Қ/Ң tails are one pixel; mark them so CSS draws them longer.
+    const tails = (text) => text.replace(/[ҚқҢң]/g, (ch) => '<span class="q">' + ch + '</span>');
+    const showTip = (i) => { tip.innerHTML = "<b>" + tails("Кеңес:") + "</b> " + tails(tips[i]); };
+    showTip(0);
     let tipIndex = 0;
     const rotation = setInterval(() => {
       tipIndex = (tipIndex + 1) % tips.length;
-      tip.innerHTML = "<b>Совет:</b> " + tips[tipIndex];
+      showTip(tipIndex);
     }, 4200);
 
     document.getElementById("retry").addEventListener("click", () => location.reload());
@@ -117,23 +122,23 @@
     }
 
     if (typeof Engine === "undefined") {
-      showError("Не удалось загрузить игру. Проверь соединение и попробуй ещё раз.");
+      showError("Ойын жүктелмеді. Байланысты тексеріп, қайта көр.");
     } else if (Engine.getMissingFeatures({threads: GODOT_THREADS_ENABLED}).length) {
-      showError("Открой игру в браузере с поддержкой WebGL 2.");
+      showError("Ойынды WebGL 2 қолдайтын браузерде аш.");
     } else {
       new Engine(GODOT_CONFIG).startGame({onProgress(current, total) {
         if (total > 0) {
           setProgress(Math.min(1, current / total));
           progressText.textContent = current < total
-            ? "ЗАГРУЗКА · " + Math.min(100, Math.floor(current / total * 100)) + "%"
-            : "ОТКРЫВАЕМ МЕНЮ…";
+            ? "ЖҮКТЕЛУДЕ · " + Math.min(100, Math.floor(current / total * 100)) + "%"
+            : "МӘЗІР АШЫЛУДА…";
         }
       }}).then(() => {
         clearInterval(rotation);
         overlay.remove();
       }).catch((error) => {
         console.error(error);
-        showError("Игра не запустилась. Обнови страницу и попробуй снова.");
+        showError("Ойын іске қосылмады. Бетті жаңартып, қайта көр.");
       });
     }
   </script>
